@@ -1,0 +1,39 @@
+{
+ "scenes": [
+  {
+   "scene": "Low",
+   "k_load": 5,
+   "n_req": 133965,
+   "U_pct": 0.756,
+   "T_days": 22.987,
+   "nominal_pct": 6.0,
+   "D1_base_pct": 95.17,
+   "save_pct": 84.59,
+   "reach_ratio_pct": 88.9
+  },
+  {
+   "scene": "Mid",
+   "k_load": 20,
+   "n_req": 535860,
+   "U_pct": 3.038,
+   "T_days": 22.883,
+   "nominal_pct": 24.0,
+   "D1_base_pct": 82.72,
+   "save_pct": 66.4,
+   "reach_ratio_pct": 80.3
+  },
+  {
+   "scene": "High",
+   "k_load": 50,
+   "n_req": 1339650,
+   "U_pct": 7.657,
+   "T_days": 22.7,
+   "nominal_pct": 60.0,
+   "D1_base_pct": 64.4,
+   "save_pct": 39.66,
+   "reach_ratio_pct": 61.6
+  }
+ ],
+ "prod_util_pct": 7.03,
+ "definition": "nominal load = k_load x 1.2%; cluster compute duty U = sum(exec) / (T * N), N=256"
+}

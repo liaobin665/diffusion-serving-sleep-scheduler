@@ -1,0 +1,47 @@
+# esim 默认参数（全部超参数集中管理，实验脚本可逐项覆盖）
+# Default configuration
+
+system:
+  n_workers: 32            # N：worker 总数（由峰值并发 ~30 GPU 推断）
+  gpu: A100_SXM            # 默认锚定卡（表1）
+  alpha: null              # 显式覆盖 α（null = 取 GPU 库值）；敏感性实验用
+  slo: 69.0                # SLO（秒，执行时间 p95）
+  cap: 1.0                 # worker 服务容量（归一化）
+  seed: 42                 # 全局 RNG seed
+
+supply:
+  mode: threshold          # threshold | ewma | none
+  idle_sleep_s: 300.0      # θ：连续空闲休眠阈值（默认 300s）
+  ewma_beta: 0.3           # EWMA 平滑系数（附录 基准）
+  supply_margin: 1.2       # EWMA 供给余量（附录 基准）
+  delay_sleep_s: 10.0      # Part B 延迟休眠（附录 基准）
+  wake_mode: typed         # typed：按模型类型中位计价；fixed：统一中位
+  wake_median_s: 8.5       # fixed 模式统一中位（流水线 8.5s）
+
+placement:
+  strategy: energy         # fcfs | rr | random | mincomp | greedy | energy | dvfs
+  affinity: false          # fcfs/dvfs 是否模型亲和（FCFS+亲和基线）
+  enforce_slo: true        # energy 是否强制 SLO 可行性（false = Best-Fit 贪心）
+  f_min: 0.9               # DVFS 最低频率倍率
+
+predict:
+  top_k_models: 20         # top20 模型单独编码 + OTHER = 21 类
+  lut_fallback_mean_s: 28.7  # LUT 缺失回退（全样本均值）
+  noise_sigma: 0.0         # 预测噪声 σ（秒，敏感性实验用 0.1/0.3）
+  rf_frac: 0.8             # 随机森林训练比例（80/20）
+  rf_seed: 42
+  slow_threshold_s: 33.0   # 慢请求阈值（约为均值 1.15 倍）
+
+budget:
+  v_target: 0.20           # 违约预算（比例；实验扫描 0.05~0.25）
+  theta_init: 300.0        # 控制器 θ 初值（= 供给默认 300s）
+  theta_min: 60.0          # θ 下限（激进档极限）
+  theta_max: 900.0         # θ 上限（保守档极限）
+  window_s: 300.0          # BUDGET_WINDOW：控制窗口（秒）
+  k_up: 1.2                # 违约超标 → θ×1.2（保守）
+  k_down: 0.9              # 违约低于预算 → θ×0.9（激进）
+  deadband: 0.10           # 死区：±10%·V_target 内不调整
+  min_samples: 100         # 最小样本：不足跨窗口累积（稀疏负载自适应窗口）
+
+data:
+  raw_dir: data/raw     # 原始数据目录（相对 esim 包根）
