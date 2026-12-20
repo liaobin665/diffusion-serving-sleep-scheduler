@@ -11,6 +11,7 @@ Simulator, analysis scripts, data, and figures for energy-aware sleep scheduling
 - `data/derived/` — derived results used by the figures
 - `models/` — energy lookup table
 - `figures/` — generated figures (400 dpi)
+- `docs/` — extended experimental notes and data inventory
 - `tests/` — unit tests
 
 ## Setup
